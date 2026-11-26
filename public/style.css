@@ -1,0 +1,793 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Noto+Sans+Myanmar:wght@400;500;600&family=Noto+Serif+Myanmar:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap");
+:root {
+    --ink: #071428;
+    --night: #0e2447;
+    --teal: #14505e;
+    --river: #0c3441;
+    --deep: #06151f;
+    --gold-light: #fde68a;
+    --glass-bg: rgba(10, 24, 44, .82);
+    --glass-border: rgba(244, 197, 66, .3);
+    --text-main: #fff8e7;
+    --text-muted: #c7d6dd;
+    --font-sans: 'Noto Sans Myanmar', 'Plus Jakarta Sans', sans-serif;
+    --font-serif: 'Noto Serif Myanmar', 'Cormorant Garamond', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--ink);
+    color: var(--text-main);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    position: relative
+}
+
+.sky {
+    position: relative;
+    flex: 0 0 auto;
+    height: 52vh;
+    height: 52dvh;
+    background: linear-gradient(180deg, #050d1f 0%, var(--night) 50%, #1b4a5a 100%);
+    overflow: hidden;
+    z-index: 2
+}
+
+.stars-layer {
+    position: absolute;
+    inset: -10%;
+    pointer-events: none;
+    animation: skyDrift 70s linear infinite alternate
+}
+
+@keyframes skyDrift {
+    to {
+        transform: translate(-30px, -14px) rotate(2deg)
+    }
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--duration, 4s) infinite ease-in-out
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: .2;
+        transform: scale(.8)
+    }
+    50% {
+        opacity: .9;
+        transform: scale(1.15)
+    }
+}
+
+.shooting-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2
+}
+
+.shooting-star {
+    position: absolute;
+    width: 90px;
+    height: 1.5px;
+    background: linear-gradient(90deg, #fff8e7, transparent);
+    filter: drop-shadow(0 0 6px #fde68a);
+    animation: shootAcross 1.3s ease-out forwards
+}
+
+@keyframes shootAcross {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-28deg)
+    }
+    15% {
+        opacity: 1
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-320px, 175px) rotate(-28deg)
+    }
+}
+
+#fireworksCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3
+}
+
+.moon-orbit {
+    animation: moonDrift 30s ease-in-out infinite alternate;
+    position: absolute;
+    top: 1.6rem;
+    right: 11%;
+    left: auto;
+    margin-left: 0;
+    z-index: 1
+}
+
+.moon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 38%, #fffff4, #f5f1d0 70%, #d9d4a8);
+    animation: moonPulse 6s ease-in-out infinite alternate
+}
+
+@keyframes moonPulse {
+    from {
+        box-shadow: 0 0 30px rgba(255, 250, 210, .55), 0 0 90px rgba(190, 220, 255, .25)
+    }
+    to {
+        box-shadow: 0 0 44px rgba(255, 250, 210, .8), 0 0 120px rgba(190, 220, 255, .4)
+    }
+}
+
+.bank-scene {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 68%;
+    z-index: 2;
+    pointer-events: none
+}
+
+.hero-header {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    max-width: 540px;
+    width: 100%;
+    padding: clamp(1rem, 4dvh, 2.2rem) 1rem 0;
+    pointer-events: none
+}
+
+.hero-header>* {
+    pointer-events: auto
+}
+
+.hero-header h1 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.5;
+    padding-top: 0.15em;
+    letter-spacing: .01em;
+    color: #fff8e7;
+    text-shadow: 0 2px 22px rgba(244, 197, 66, .6), 0 0 3px #000
+}
+
+.hero-header p {
+    margin-top: .35rem;
+    color: #e4edf1;
+    line-height: 1.75;
+    text-shadow: 0 1px 8px #000
+}
+
+.btn-launch {
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, rgba(194, 65, 12, .75), rgba(145, 40, 40, .85));
+    border: 1px solid rgba(244, 197, 66, .8);
+    color: #fff8e7;
+    border-radius: 999px;
+    font-size: .92rem;
+    font-weight: 500;
+    line-height: 1.6;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(244, 197, 66, .4);
+    transition: transform .25s, box-shadow .25s
+}
+
+.btn-launch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 34px rgba(253, 224, 71, .65)
+}
+
+.btn-launch.full-width {
+    width: 100%;
+    margin-top: .5rem
+}
+
+.sea {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    background: linear-gradient(180deg, #0f4150 0%, var(--river) 40%, var(--deep) 100%);
+    overflow: hidden;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, .4)
+}
+
+.water-ripples-overlay {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(180deg, rgba(150, 220, 230, .08) 0, transparent 2px, transparent 14px);
+    background-size: 100% 18px;
+    animation: waterCurrent 5s linear infinite;
+    pointer-events: none;
+    z-index: 4
+}
+
+.water-shimmer {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 100%;
+    background: repeating-linear-gradient(180deg, rgba(255, 250, 210, .2) 0, transparent 3px, transparent 9px, rgba(255, 250, 210, .08) 12px);
+    background-size: 100% 20px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse at 50% 0, #000 10%, transparent 70%);
+    animation: waterCurrent 4s linear infinite;
+    pointer-events: none;
+    z-index: 5
+}
+
+@keyframes waterCurrent {
+    to {
+        background-position: 0 20px
+    }
+}
+
+.ships-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 12
+}
+
+.paper-ship {
+    position: absolute;
+    left: -140px;
+    cursor: pointer;
+    animation: sailAcross var(--sail-duration, 48s) linear var(--sail-delay, 0s) infinite, bobOnWaves 2.8s ease-in-out infinite alternate;
+    transition: filter .25s
+}
+
+.paper-ship:hover {
+    animation-play-state: paused, paused;
+    z-index: 60!important;
+    filter: brightness(1.25)
+}
+
+.ship-svg {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 0 14px rgba(255, 183, 3, .8))
+}
+
+.candle-flame {
+    transform-origin: 50px 26px;
+    animation: flicker 1.3s infinite alternate ease-in-out
+}
+
+.water-reflection {
+    width: 85%;
+    height: 14px;
+    margin: -3px auto 0;
+    background: repeating-linear-gradient(180deg, rgba(255, 195, 77, .8) 0, rgba(255, 150, 30, .25) 3px, transparent 6px);
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: flicker 1.3s infinite alternate
+}
+
+@keyframes sailAcross {
+    to {
+        transform: translateX(calc(100vw + 220px))
+    }
+}
+
+@keyframes bobOnWaves {
+    0% {
+        margin-top: -3px;
+        rotate: -3deg
+    }
+    100% {
+        margin-top: 7px;
+        rotate: 3deg
+    }
+}
+
+@keyframes flicker {
+    0% {
+        opacity: .82;
+        transform: scale(.95)
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.07)
+    }
+    100% {
+        opacity: .88;
+        transform: scale(.98)
+    }
+}
+
+.bank-left,
+.bank-right {
+    position: absolute;
+    bottom: -2px;
+    z-index: 25;
+    pointer-events: none;
+    height: auto
+}
+
+.bank-left {
+    left: 0;
+    width: clamp(190px, 28vw, 360px)
+}
+
+.bank-right {
+    right: 0;
+    width: clamp(210px, 32vw, 410px)
+}
+
+.boat {
+    position: absolute;
+    left: 19%;
+    top: 3%;
+    width: clamp(120px, 19vw, 240px);
+    height: auto;
+    z-index: 6;
+    pointer-events: none;
+    animation: bobOnWaves 3.4s ease-in-out infinite alternate
+}
+
+.pond-plants {
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: clamp(110px, 14vw, 170px);
+    transform: translateX(-50%);
+    z-index: 24;
+    pointer-events: none
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: .16;
+    mix-blend-mode: overlay;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+
+.sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 40% 22% at 22% 30%, rgba(60, 110, 140, .28), transparent), radial-gradient(ellipse 45% 20% at 78% 22%, rgba(40, 90, 120, .3), transparent), radial-gradient(circle at 50% 14%, rgba(190, 215, 255, .16), transparent 30%)
+}
+
+
+/* --- Glassmorphism Modals --- */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 7, 17, 0.78);
+    backdrop-filter: blur(7px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.glass-panel {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(245, 158, 11, 0.18);
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.6rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #ffffff;
+}
+
+.modal-card h2 {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    line-height: 1.5;
+    color: #fffbeb;
+    margin-bottom: 0.35rem;
+}
+
+.modal-subtitle {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 1.3rem;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #fde68a;
+    margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    background: rgba(5, 8, 17, 0.7);
+    border: 1px solid rgba(253, 230, 138, 0.22);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: rgba(253, 224, 71, 0.75);
+}
+
+.char-counter {
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.color-picker {
+    display: flex;
+    gap: 0.7rem;
+}
+
+.color-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.color-swatch.active {
+    border-color: #f59e0b;
+    transform: scale(1.18);
+}
+
+.error-text {
+    color: #fca5a5;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+}
+
+.error-text.hidden {
+    display: none;
+}
+
+.parchment-view {
+    text-align: center;
+    padding: 2.4rem 2rem;
+}
+
+.candle-badge {
+    font-size: 2.1rem;
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.9));
+}
+
+.wish-quote {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-style: normal;
+    line-height: 1.85;
+    color: #fffbeb;
+    margin-bottom: 1.4rem;
+    user-select: text;
+}
+
+.wish-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(253, 230, 138, 0.18);
+    padding-top: 0.9rem;
+}
+
+
+/* --- Fit to any screen --- */
+
+.sky {
+    padding-top: clamp(1rem, 4dvh, 2.2rem);
+}
+
+.hero-header h1 {
+    font-size: clamp(1.85rem, min(4.6vw, 6.5dvh), 3.1rem);
+}
+
+.hero-header p {
+    font-size: clamp(0.82rem, 1.9dvh, 0.94rem);
+    margin-bottom: clamp(0.5rem, 2dvh, 1rem);
+}
+
+.btn-launch {
+    padding: clamp(0.55rem, 1.6dvh, 0.72rem) 1.45rem;
+}
+
+.moon {
+    width: clamp(36px, 7dvh, 54px);
+    height: clamp(36px, 7dvh, 54px);
+}
+
+
+/* Tablets & phones (portrait) */
+
+@media (max-width: 700px) {
+    .moon-orbit {
+        right: 5%;
+        top: .8rem
+    }
+    .hero-header {
+        max-width: 92vw;
+    }
+    .glass-panel {
+        padding: 1.5rem 1.25rem;
+        border-radius: 16px;
+    }
+    .wish-quote {
+        font-size: 1.2rem;
+    }
+    .foreground-waves {
+        height: 52px;
+    }
+    .bank-left {
+        width: clamp(140px, 44vw, 210px)
+    }
+    .boat {
+        left: 14%;
+        width: 34vw
+    }
+    .bank-right {
+        width: clamp(150px, 46vw, 230px)
+    }
+}
+
+
+/* Short screens (landscape phones, small laptops) */
+
+@media (max-height: 520px) {
+    .sky {
+        height: 58dvh;
+        padding-top: 0.6rem;
+    }
+    .hero-header p {
+        display: none;
+    }
+    .hero-header h1 {
+        margin-bottom: 0.5rem;
+    }
+    .foreground-waves {
+        height: 40px;
+    }
+    .bank-left,
+    .bank-right,
+    .pond-plants {
+        display: none
+    }
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+    }
+    .paper-ship {
+        animation: none !important;
+        left: 30%;
+    }
+}
+
+
+/* Visible keyboard focus */
+
+.paper-ship:focus-visible,
+.btn-launch:focus-visible,
+.color-swatch:focus-visible,
+.close-btn:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+
+/* --- Motion: sky, trees, people --- */
+
+@keyframes moonDrift {
+    from {
+        transform: translate(-26px, 4px)
+    }
+    to {
+        transform: translate(26px, -6px)
+    }
+}
+
+.cloud {
+    position: absolute;
+    z-index: 1;
+    width: 42%;
+    height: 16%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(80, 130, 165, .4), transparent 70%);
+    filter: blur(6px);
+    pointer-events: none;
+    animation: cloudDrift 38s ease-in-out infinite alternate
+}
+
+.cloud.c1 {
+    top: 20%;
+    left: -8%
+}
+
+.cloud.c2 {
+    top: 6%;
+    right: -6%;
+    animation-duration: 52s;
+    animation-direction: alternate-reverse
+}
+
+.cloud.c3 {
+    top: 36%;
+    left: 35%;
+    width: 30%;
+    animation-duration: 44s
+}
+
+@keyframes cloudDrift {
+    from {
+        transform: translateX(-8%)
+    }
+    to {
+        transform: translateX(14%)
+    }
+}
+
+.sky-lantern {
+    position: absolute;
+    bottom: -30px;
+    width: 16px;
+    height: 22px;
+    border-radius: 40% 40% 30% 30%;
+    background: radial-gradient(circle at 50% 70%, #fff3b0, #f59e0b 70%);
+    box-shadow: 0 0 18px 6px rgba(251, 191, 36, .55);
+    z-index: 2;
+    pointer-events: none;
+    animation: riseUp var(--dur, 18s) linear forwards
+}
+
+@keyframes riseUp {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0
+    }
+    8% {
+        opacity: 1
+    }
+    60% {
+        transform: translate(calc(var(--drift) * .6), -34dvh)
+    }
+    100% {
+        transform: translate(var(--drift), -62dvh);
+        opacity: 0
+    }
+}
+
+.sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: sway 5.5s ease-in-out infinite alternate
+}
+
+.sway:nth-of-type(2n) {
+    animation-duration: 7s;
+    animation-delay: -2s
+}
+
+.sway:nth-of-type(3n) {
+    animation-duration: 4.6s;
+    animation-delay: -3s
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-1.4deg) skewX(-.8deg)
+    }
+    to {
+        transform: rotate(1.6deg) skewX(.8deg)
+    }
+}
+
+.person {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: rock 3.6s ease-in-out infinite alternate
+}
+
+@keyframes rock {
+    0% {
+        transform: rotate(-1.5deg) translateY(0)
+    }
+    60% {
+        transform: rotate(3.5deg) translateY(1px)
+    }
+    100% {
+        transform: rotate(5deg) translateY(2px)
+    }
+}
+
+.pbob {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: bobOnWaves 2.6s ease-in-out infinite alternate
+}
+
+.pbob.b2 {
+    animation-delay: -1.3s
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Sea of Wishes",
+    "short_name": "Sea of Wishes",
+    "description": "Release candlelit wishing paper ships onto a starry night sea.",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#040711",
+    "theme_color": "#040711",
+    "icons": [{
+        "src": "/icon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml",
+        "purpose": "any maskable"
+    }]
+}
